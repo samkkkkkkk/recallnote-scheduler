@@ -20,7 +20,11 @@ logging.basicConfig(
 
 API_URL = os.environ["REVIEW_DIGEST_API_URL"]
 SECRET = os.environ["REVIEW_DIGEST_CRON_SECRET"]
-INTERVAL_SECONDS = 12 * 60
+INTERVAL_SECONDS = int(os.environ.get("INTERVAL_SECONDS", "720"))
+
+if INTERVAL_SECONDS <= 0:
+    raise ValueError("INTERVAL_SECONDS는 양의 정수여야 합니다.")
+
 MAX_CALLS_PER_RUN = 3
 last_success_at: str | None = None
 
